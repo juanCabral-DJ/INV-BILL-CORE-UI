@@ -1,0 +1,126 @@
+.card-padre {
+  display: flex;
+  flex-direction: column;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+  }
+}
+
+.cardp {
+  color: white;
+  margin-left: 1rem;
+  padding: 3rem 2rem;
+  margin-top: 3rem;
+  margin-bottom: 0;
+  width: 23rem;
+  border-radius: 0.5rem;
+  border: 0.5px solid black;
+
+  @media (min-width: 768px) {
+    width: 40rem;
+    margin-left: 4rem;
+    padding: 3rem 2rem;
+    margin-top: 3rem;
+    margin-bottom: 4rem;
+  }
+
+}
+
+.textarea {
+  height: 5rem;
+
+  @media (min-width: 768px) {
+    height: 8rem;
+  }
+
+}
+
+label,
+textarea {
+  margin: 0.5rem;
+  width: 18rem;
+
+  @media (min-width: 768px) {
+    width: auto;
+  }
+}
+
+input {
+  width: 18rem;
+
+  @media (min-width: 768px) {
+    width: auto;
+  }
+}
+
+.utility {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.utility .label {
+  width: 10rem;
+
+  @media (min-width: 768px) {
+    width: auto;
+  }
+}
+
+.ancho {
+  width: 18rem;
+
+  @media (min-width: 768px) {
+    width: auto;
+  }
+
+
+}
+
+.par {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem 3rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 3rem;
+  }
+}
+
+
+.tipo,
+.cantidad,
+.user,
+.referencia {
+  display: flex;
+  flex-direction: column;
+}
+
+
+
+.required {
+  margin: 0;
+  color: oklch(69.6% 0.17 162.48);
+  opacity: 0.5;
+}
+
+.botones {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-primary {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.cancel {
+  background: #3635358c;
+  border-radius: 0.7rem;
+  height: 3rem;
+  margin-top: 0.7rem;
+  font-weight: 600;
+  font-size: 1.1rem;
+}

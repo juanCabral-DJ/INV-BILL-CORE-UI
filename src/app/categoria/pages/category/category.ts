@@ -1,0 +1,66 @@
+import { Component, inject, signal } from '@angular/core';
+import { category } from '../../interface/category';
+import { CategoryService } from '../../services/categoryservices';
+import { HeaderCategory } from '../../components/header-category/header-category';
+import { RouterLink } from '@angular/router';
+
+@Component({
+  selector: 'app-list',
+  imports: [HeaderCategory, RouterLink],
+  templateUrl: './category.html',
+  styleUrl: "./category.css"
+})
+export class Category {
+
+  constructor() {
+    this.GetCategory(0)
+  }
+  services = inject(CategoryService);
+  isError = signal("");
+  isSuccess = signal("");
+  offset = signal(0);
+  info = signal<category[]>([]);
+
+  CategoryPre() {
+    if (this.offset() >= 15) {
+      this.offset.update(off => off - 15);
+      this.GetCategory(this.offset());
+    }
+  }
+  CategoryNext() {
+    if (this.offset() >= 0) {
+      this.offset.update(off => off + 15);
+      this.GetCategory(this.offset());
+    }
+  }
+
+  GetCategory(offset: number) {
+    this.services.GetCategory(offset).subscribe({
+      next: (categorias: category[]) => {
+        console.log(categorias)
+        this.info.set(categorias);
+      },
+      error: (err => {
+        const message = err.error?.detail;
+        this.isError.set(message);
+      })
+    })
+  }
+
+  DeleteCategory(id?: string) {
+    this.services.DeleteCategory(id).subscribe({
+      next: () => {
+        this.isError.set("");
+        this.isSuccess.set("Categoria eliminada con exito");
+        this.GetCategory(0);
+        setTimeout(() => {
+          this.isSuccess.set("");
+
+        }, 1800);
+      },
+      error: (err => {
+        this.isError.set(err.error?.detail);
+      })
+    })
+  }
+}

@@ -1,0 +1,60 @@
+.contenedor {
+  display: flex;
+  width: 100%;
+
+  @media (min-width: 769px) {
+    display: block;
+  }
+}
+
+#logo {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+
+  @media (min-width: 769px) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+#logo h1 {
+  font-weight: 700;
+  color: #ffffff;
+  font-size: 1.125rem;
+}
+
+@media (min-width: 768px) {
+  #logo h1 {
+    font-size: 1.5rem;
+  }
+}
+
+#logo h1 span {
+  color: #10b981;
+}
+
+#logo p {
+  width: 7rem;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+#profile {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+}
+
+#profile p {
+  width: 7rem;
+  color: #64748b;
+}
+
+#profile a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}

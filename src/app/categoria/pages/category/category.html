@@ -1,0 +1,50 @@
+<app-header-category />
+
+<div class="contenedor">
+  @if (isSuccess()) {
+  <div class="text-green-500">{{isSuccess()}}</div>
+  }
+  <div class="tabla">
+    <table class="table table-md mt-2 w-full">
+      <thead class="bg-gray-800 ">
+        <tr>
+          <th>Nombre</th>
+          <th>descripcion</th>
+          <th>Opciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of info(); track $index) {
+        <tr>
+          <td>{{item.nombre}}</td>
+          <td>{{item.descripcion}}</td>
+          <td>
+            <div class="opciones">
+              <a class=" text-yellow-500" [routerLink]="['/dashboard/category/edit', item.id]"><i
+                  class="fa-solid fa-pencil"></i></a>
+              <a class="text-red-700" (click)="DeleteCategory(item.id)"><i class=" fa-solid fa-trash"></i></a>
+
+            </div>
+          </td>
+        </tr>
+        }
+
+        @if (isError()) {
+        <td colspan="8" class="text-center">
+          {{isError()}}
+        </td>
+        }
+        <!--  -->
+        @if (info().length == 0 ) {
+        <td colspan="8" class="text-center">
+          No se encontraron resultados
+        </td>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="paginacion">
+    <button (click)="CategoryPre()" class="btn btn-products">Prev</button>
+    <button (click)="CategoryNext()" class="btn btn-products">Next</button>
+  </div>
+</div>

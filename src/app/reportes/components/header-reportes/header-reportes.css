@@ -1,0 +1,25 @@
+.info {
+  margin-top: 1.5rem;
+  margin-left: 2rem;
+  padding: 0 4.5rem 0 0;
+  display: block;
+
+  @media (min-width: 768px) {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: space-between;
+  }
+
+}
+
+.head h1 {
+  width: 25rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.head p {
+  font-weight: 500;
+  color: gray;
+  opacity: 0.5;
+}

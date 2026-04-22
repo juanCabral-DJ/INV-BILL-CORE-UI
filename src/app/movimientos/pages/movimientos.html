@@ -1,0 +1,50 @@
+<app-header-movements />
+
+<div class="contenedor">
+  @if (isSuccess()) {
+  <div class="text-green-500">{{isSuccess()}}</div>
+  }
+  <div class="tabla">
+    <table class="table table-md mt-2 w-full">
+      <thead class="bg-gray-800 ">
+        <tr>
+          <th>producto</th>
+          <th>cantidad</th>
+          <th>motivo</th>
+          <th>tipo</th>
+          <th>responsable</th>
+          <th>fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of info(); track $index) {
+        <tr>
+          <td>{{item.producto_nombre}}</td>
+          <td>{{item.cantidad}}</td>
+          <td>{{item.motivo}}</td>
+          <td>{{item.tipo_movimiento}}</td>
+          <td>{{item.usuario_responsable}}</td>
+          <td>{{item.fecha_movimiento}}</td>
+        </tr>
+        }
+        @if (isError()) {
+        <td colspan="8" class="text-center">
+          {{isError()}}
+        </td>
+        }
+        <!--  -->
+        @if (info().length == 0 ) {
+        <td colspan="8" class="text-center">
+          No se encontraron resultados
+        </td>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="paginacion">
+    <button (click)="MovementsPre()" class="btn btn-products">Prev</button>
+    <button (click)="MovementsNext()" class="btn btn-products">Next</button>
+  </div>
+
+  <app-stat-movements />
+</div>

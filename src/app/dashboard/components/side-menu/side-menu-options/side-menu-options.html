@@ -1,0 +1,14 @@
+<div id="nav">
+
+  @for (options of menuOptions; track options.route) {
+
+  <a [routerLink]="options.route" routerLinkActive="text-emerald-500" class=" space-x-2 ">
+    <div>
+      <i [class]="options.icon"></i>
+    </div>
+    <div class="flex flex-col ">
+      <span class=" ">{{options.label}}</span>
+    </div>
+  </a>
+  }
+</div>

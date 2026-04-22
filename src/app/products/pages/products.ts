@@ -1,0 +1,125 @@
+import { Productsservices } from '../services/productsservices';
+import { conteo, products } from './../interface/products';
+import { Component, effect, inject, signal } from '@angular/core';
+import { HeaderProducts } from "../components/header-products/header-products";
+import { StatProducts } from "../components/stat-products/stat-products";
+import { rxResource } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, RouterLink } from "@angular/router";
+
+@Component({
+  selector: 'app-products',
+  imports: [HeaderProducts, StatProducts, RouterLink],
+  templateUrl: './products.html',
+  styleUrl: "./products.css"
+})
+export class Products {
+
+  services = inject(Productsservices);
+
+  constructor() {
+    effect(() => {
+      this.GetTotalActive();
+      this.GetTotalInventario();
+      this.GetTotalLow();
+      this.GetProducts(0);
+    })
+
+  }
+
+  info = signal<products[]>([]);
+  total_inventario = signal<conteo>({ total: 0 });
+  total_active = signal<conteo>({ total: 0 });
+  total_low = signal<conteo>({ total: 0 });
+  isError = signal("");
+  isSuccess = signal("");
+  offset = signal(0);
+
+  ProductsPre() {
+    if (this.offset() >= 15) {
+      this.offset.update(off => off - 15);
+      this.GetProducts(this.offset());
+    }
+  }
+  ProductsNext() {
+    if (this.offset() >= 0) {
+      this.offset.update(off => off + 15);
+      this.GetProducts(this.offset());
+    }
+  }
+
+  GetProducts(offset: number) {
+    return this.services.GetProducts(offset).subscribe({
+      next: (productos => {
+        this.info.set(productos);
+        this.isError.set("");
+      }),
+      error: (err => {
+        const message = err.error?.detail;
+        this.isError.set(message);
+      })
+    });
+  }
+
+  //refactorizar en un solo endpoint
+  GetTotalLow() {
+    return this.services.GetProductsStockLow().subscribe({
+      next: (total => {
+        this.total_low.set(total);
+        this.isError.set("");
+      }),
+      error: (err => {
+        const message = err.error?.detail;
+        this.isError.set(message);
+      })
+    });
+  }
+
+  GetTotalInventario() {
+    return this.services.GetProductsTotalInventario().subscribe({
+      next: (total => {
+        this.total_inventario.set(total);
+        this.isError.set("");
+      }),
+      error: (err => {
+        const message = err.error?.detail;
+        this.isError.set(message);
+      })
+    });
+  }
+
+  GetTotalActive() {
+    return this.services.GetProductsActives().subscribe({
+      next: (total => {
+        this.total_active.set(total);
+        this.isError.set("");
+      }),
+      error: (err => {
+        const message = err.error?.detail;
+        this.isError.set(message);
+      })
+    });
+  }
+
+  // GetProductbyId(query:string){
+
+  // }
+
+  DeleteProducts(query: string) {
+    console.log(query)
+    return this.services.DeleteProduct(query).subscribe({
+      next: (() => {
+        this.isError.set("");
+        this.isSuccess.set("producto borrado con exito");
+        this.GetProducts(0);
+
+        setTimeout(() => {
+          this.isSuccess.set("");
+        }, 1800);
+      }),
+      error: ((err) => {
+        this.isError.set(err.error?.detail);
+      })
+    })
+  }
+
+}

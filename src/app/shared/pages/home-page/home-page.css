@@ -1,0 +1,59 @@
+.card-header {
+  padding: 2rem 1rem 0 1rem;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.home {
+  margin-top: 4rem;
+  width: 18rem;
+
+  @media (min-width: 768px) {
+    width: 30rem;
+  }
+}
+
+
+.info {
+  margin-left: 0;
+  padding: 0;
+  display: block;
+
+  @media (min-width: 768px) {
+    margin-left: 4rem;
+    padding: 0 4.5rem 0 0;
+    display: flex;
+    justify-content: space-between;
+  }
+
+}
+
+.head h1 {
+  width: 22rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+
+  @media (min-width: 768px) {
+    width: 40rem;
+    font-size: 4rem;
+  }
+}
+
+.head p {
+  display: flex;
+  margin-left: 2rem;
+  justify-content: center;
+  font-weight: 500;
+  color: gray;
+  opacity: 0.5;
+
+  @media (min-width: 768px) {
+    margin-left: 0;
+  }
+}

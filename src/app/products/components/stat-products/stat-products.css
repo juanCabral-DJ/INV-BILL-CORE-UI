@@ -1,0 +1,50 @@
+.stats-products {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  margin-left: 2rem;
+  margin-top: 3rem;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    margin-left: 2rem;
+    margin-top: 3rem;
+  }
+}
+
+.stat-title {
+  color: rgb(255, 253, 253);
+  opacity: 0.5;
+  font-weight: 600;
+}
+
+.price .stat-value {
+  color: white;
+  opacity: 0.7;
+  font-size: 1.7rem;
+}
+
+.stock .stat-value {
+  color: red;
+  opacity: 0.7;
+  font-size: 1.7rem;
+}
+
+.activos .stat-value {
+  color: rgb(12, 226, 12);
+  opacity: 0.7;
+  font-size: 1.7rem;
+}
+
+.price,
+.stock,
+.activos {
+  border-right: 1px solid black;
+  text-align: center;
+}
+
+.stat:hover {
+  background: #a5a3a32c;
+}

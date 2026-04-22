@@ -1,0 +1,76 @@
+.contenedor {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem 0rem;
+  padding: 1rem 1.25rem;
+  gap: 2rem;
+
+  @media (min-width: 500px) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 1rem;
+    padding: 2rem 1rem;
+    gap: 2rem;
+  }
+
+  @media (min-width: 769px) {
+    margin: 2rem;
+    padding: 4rem;
+    gap: 4rem;
+  }
+}
+
+.card {
+  width: 20rem;
+  height: auto;
+  padding: 2rem;
+  transform: scale(1);
+  transition: transform 0.4s ease-in-out;
+
+  @media (min-width: 769px) {
+    height: 17rem;
+    width: 24rem;
+  }
+}
+
+.card:hover {
+  @media (min-width: 768px) {
+    transform: scale(1.05);
+  }
+
+}
+
+.icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: white;
+}
+
+.bg-inv,
+.bg-mov,
+.bg-ven {
+  background-color: #08a73ba8;
+}
+
+
+
+.info h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: rgb(191, 187, 187);
+}
+
+.info p {
+  font-size: 0.9rem;
+  color: rgba(177, 177, 177, 0.975);
+  margin: 0.5rem 0;
+}
+
+button {
+  margin-top: 2rem;
+  width: 100%;
+}

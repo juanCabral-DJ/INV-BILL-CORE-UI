@@ -1,0 +1,41 @@
+<div class="card-padre flex flex-col">
+  <div class="card-hija card shadow-lg shadow-gray-950">
+    <span class="badge badge-xs badge-secondary">Producto</span>
+    <div class="flex justify-between">
+      <h2 class="text-3xl font-bold text-white">Editar<span class="text-emerald-500">Producto</span></h2>
+    </div>
+    <section class="fields">
+      <fieldset class="fieldset">
+        <label for="nombre" class="label">Nombre</label>
+        <input class="input" type="text" name="nombre" [value]="this.nombre()" id="nombre" placeholder="Ej: Body's rojo"
+          (keyup)="this.nombre.set(nombre.value)" #nombre>
+        <label for="descripcion" class="label">Descripción</label>
+        <textarea name="descripcion" id="descripcion" [value]="this.descripcion()" class="textarea"
+          (keyup)="this.descripcion.set(desc.value)" #desc></textarea>
+        <div class="precios">
+          <div class="venta">
+            <label for="precio_venta" class="label">Precio de venta</label>
+            <input type="number" [value]="this.precio_venta()" class="input" min="0" id="precio_venta"
+              (keyup)="this.precio_venta.set(venta.valueAsNumber)" #venta>
+          </div>
+          <div class="compra">
+            <label for="precio_compra" class="label">Precio de compra</label>
+            <input type="number" [value]="this.precio_compra()" class="input" min="0" id="precio_compra"
+              (keyup)="this.precio_compra.set(compra.valueAsNumber)" #compra>
+          </div>
+        </div>
+
+        <div class="botones">
+          <button routerLink="/dashboard/products" class="btn btn-neutral max-w-30 mt-4">Cancelar</button>
+          <button class="btn btn-primary max-w-30 mt-4" (click)="EditarProducts()">Actualizar</button>
+        </div>
+        @if (isError()) {
+        <div class="text-red-500">{{isError()}}</div>
+        }
+        @if (isSuccess()) {
+        <div class="text-emerald-500">{{isSuccess()}}</div>
+        }
+      </fieldset>
+    </section>
+  </div>
+</div>

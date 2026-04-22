@@ -1,0 +1,63 @@
+<div class="card-padre">
+  <div class=" cardp shadow-lg shadow-gray-950">
+    <span class="badge badge-xs badge-secondary">Movimientos</span>|
+    <div class="flex justify-between">
+      <h2 class="text-3xl font-bold text-white">Registrar un <span class="text-emerald-500">Movimiento</span></h2>
+    </div>
+    <section class="fields">
+      <fieldset class="fieldset ">
+        <div class="utility">
+          <label class="label">Producto</label>
+          <p class="required">required</p>
+        </div>
+        <select name="" id="" class="select ancho">
+          <option value="" disabled selected class="option">Seleccione un producto</option>
+          @for (item of info(); track $index) {
+          <option [value]="item.id" (click)="this.products_id.set(pro.value)" #pro class="option">{{item.nombre}}
+          </option>
+          }
+        </select>
+        <div class="par">
+          <div class="tipo">
+            <label class="label">Tipo de movimiento</label>
+            <select name="" id="" class="ancho select">
+              <option value="" disabled selected class="option">Seleccione el tipo</option>
+              <option value="ENTRADA" (click)="this.tipo_movimientos.set(tipo.value)" #tipo class="option">Entrada
+              </option>
+              <option value="SALIDA" (click)="this.tipo_movimientos.set(tipo.value)" #tipo class="option">Salida
+              </option>
+            </select>
+          </div>
+          <div class="cantidad">
+            <label class="label">Cantidad</label>
+            <input type="number" [value]="this.cantidad()" class="input" (keyup)="this.cantidad.set(cant.valueAsNumber)"
+              #cant />
+          </div>
+          <div class="user">
+            <label class="label">Usuario responsable</label>
+            <input type="text" [value]="this.usuario_responsable()" class="input" placeholder="Ej: Hilary"
+              (keyup)="this.usuario_responsable.set(user.value)" #user required />
+          </div>
+          <div class="referencia">
+            <label class="label">Referecia</label>
+            <input type="text" [value]="this.referencia()" class="input" placeholder="Ej Fact-0001"
+              (keyup)="this.referencia.set(ref.value)" #ref required />
+          </div>
+        </div>
+        <label class="label">Motivo</label>
+        <textarea #motivoInput [value]="motivo()" (input)="motivo.set(motivoInput.value)" class="textarea"
+          placeholder="Motivo del movimiento" required></textarea>
+        <div class="botones">
+          <button [routerLink]="['/dashboard/movimientos']" class="btn btn-neutral max-w-30 mt-4">Cancelar</button>
+          <button class="btn btn-primary max-w-30 mt-4" (click)="SaveMovements()">Guardar</button>
+        </div>
+        @if (isError()) {
+        <div class="text-red-500">{{isError()}}</div>
+        }
+
+        @if (isSuccess()) {
+        <div class="text-green-500">{{isSuccess()}}</div>
+        }
+      </fieldset>
+    </section>
+  </div>

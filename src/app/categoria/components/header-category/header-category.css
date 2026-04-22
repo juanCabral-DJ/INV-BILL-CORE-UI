@@ -1,0 +1,42 @@
+.info {
+  margin-top: 3rem;
+  margin-left: 2rem;
+  padding: 0 4.5rem 0 0;
+  display: block;
+
+  @media (min-width: 768px) {
+    display: flex;
+    justify-content: space-between;
+  }
+
+}
+
+.head h1 {
+  width: 20rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.head p {
+  font-weight: 500;
+  color: gray;
+  opacity: 0.5;
+}
+
+.boton {
+  display: block;
+  margin-top: 1rem;
+
+  @media (min-width: 768px) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0;
+    margin-left: 3rem;
+  }
+
+}
+
+.boton button:hover {
+  background: #0879c9;
+}

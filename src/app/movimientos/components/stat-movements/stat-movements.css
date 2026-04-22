@@ -1,0 +1,10 @@
+.cards {
+  display: flex;
+  justify-content: space-between;
+  width: auto;
+  margin-top: 2rem;
+}
+
+.card-hija {
+  text-align: center;
+}

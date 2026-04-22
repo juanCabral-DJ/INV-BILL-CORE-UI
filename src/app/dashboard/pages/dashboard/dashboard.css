@@ -1,0 +1,5 @@
+.marl {
+  @media (min-width: 769px) {
+    margin-left: 14rem;
+  }
+}

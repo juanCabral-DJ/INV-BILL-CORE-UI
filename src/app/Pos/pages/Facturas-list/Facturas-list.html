@@ -1,0 +1,83 @@
+<app-header-factura />
+
+<div class="contenedor">
+  @if (isSuccess()) {
+  <div class="text-green-500">{{isSuccess()}}</div>
+  }
+  <div class="tabla">
+    <table class="table table-md mt-2 w-full">
+      <thead class="bg-gray-800 ">
+        <tr>
+          <th>numero_factura</th>
+          <th>Cliente</th>
+          <th>Vendedor</th>
+          <th>Fecha de emisión</th>
+          <th>Monto total</th>
+          <th>Estado</th>
+          <th>Opciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of info(); track $index) {
+        <tr>
+          <td>{{item.numero_factura}}</td>
+          <td>{{item.cliente_nombre}}</td>
+          <td>{{item.usuario_vendedor}}</td>
+          <td>{{item.fecha_emision}}</td>
+          <td>{{item.monto_total}}</td>
+          <td>{{item.estado}}</td>
+          <td>
+            <div class="opciones">
+              @if (item.estado == "PAGADA") {
+              <a onclick="my_modal_5.showModal()" (click)="this.id.set(item.id)"
+                class="text-red-700 cursor-pointer">Anular</a>
+              } @else{
+              <a class="text-red-700 cursor-pointer">Anular</a>
+              }
+              <a (click)="DownloadFactura(item.id)" class="text-yellow-500 cursor-pointer"><i
+                  class="fa-solid fa-file-arrow-down"></i></a>
+            </div>
+          </td>
+        </tr>
+        }
+
+        @if (isError()) {
+        <td colspan="8" class="text-center">
+          {{isError()}}
+        </td>
+        }
+        <!--  -->
+        @if (info().length == 0 ) {
+        <td colspan="8" class="text-center">
+          No se encontraron resultados
+        </td>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="paginacion">
+    <button (click)="FacturaPre()" class="btn btn-products">Prev</button>
+    <button (click)="FacturaNext()" class="btn btn-products">Next</button>
+  </div>
+</div>
+
+<!-- Open the modal using ID.showModal() method -->
+<dialog id="my_modal_5" class="modal modal-bottom sm:modal-middle">
+  <div class="modal-box">
+    <h3 class="text-lg font-bold text-gray-400">Indica las razones de la anulación</h3>
+    <div class="modal-info">
+      <label for="" class="label">Usuario Responsable</label>
+      <input type="text" class="input" placeholder="Ej: Hilary" (keyup)="this.responsable.set(resp.value)" #resp>
+      <label for="" class="label">Motivo</label>
+      <textarea name="" id="" class="textarea" placeholder="Motivo de anulación" (keyup)="this.motivo.set(area.value)"
+        #area></textarea>
+      <button (click)="AnularFactura()" onclick="my_modal_5.close()" class="btn btn-error">Anular</button>
+    </div>
+    <div class="modal-action">
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn btn-neutral">Salir</button>
+      </form>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,152 @@
+<div class="contenedor">
+  <section class="pos-wrapper">
+    <div class="pos-header">
+      <div>
+        <a [routerLink]="['/dashboard/facturas']"><- atras</a>
+            <p class="pos-eyebrow">Punto de venta</p>
+            <h1>Detalle de productos</h1>
+      </div>
+
+      <button class="btn btn-primary add-button" (click)="openModal(productModal)">
+        Agregar producto
+      </button>
+    </div>
+
+    <div class="table-card">
+      <div class="table-responsive">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Stock</th>
+              <th>Precio</th>
+              <th>Cantidad</th>
+              <th>SubTotal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of tableItems(); track item.id) {
+            <tr>
+              <td>
+                <div class="product-cell">
+                  <span class="product-name">{{ item.nombre }}</span>
+                  <span class="product-id">#{{ item.id }}</span>
+                </div>
+              </td>
+              <td>{{ item.stock_actual }}</td>
+              <td>${{ item.precio_venta | number:'1.2-2' }}</td>
+              <td>
+                <div class="quantity-actions">
+                  <button class="btn btn-xs qty-btn" (click)="decreaseQuantity(item.id)">-</button>
+                  <span>{{ item.cantidad }}</span>
+                  <button class="btn btn-xs qty-btn" (click)="increaseQuantity(item.id)">+</button>
+                </div>
+              </td>
+              <td class="subtotal">${{ getSubtotal(item) | number:'1.2-2' }}</td>
+              <td class="text-right">
+                <button class="btn btn-xs btn-ghost text-red-400" (click)="removeProduct(item.id)">
+                  Quitar
+                </button>
+              </td>
+            </tr>
+            }
+
+            @if (tableItems().length === 0) {
+            <tr>
+              <td colspan="6" class="empty-state">
+                Todavia no hay productos agregados.
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-total">
+        <span>Total</span>
+        <strong>${{ getTotal() | number:'1.2-2' }}</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="factura">
+    <div class="general">
+      <h2 class="mb-5 text-2xl text-white">Hilly<span class="principal-span">Store</span></h2>
+      <p>Dirección: <span>Calle 0001, El Llano, Bani.</span></p>
+      <p>Ciudad: <span>Bani</span></p>
+      <p>Telefono: <span>809-778-3748</span></p>
+      <p>Inicio de actividades: <span>01/01/2024</span></p>
+    </div>
+
+    <div class="info">
+      <div>
+        <label for="" class="label">Cliente</label>
+        <input type="text" [value]="this.cliente()" class="input text-white" (keyup)="this.cliente.set(cliente.value)"
+          placeholder="Nombre cliente" #cliente>
+      </div>
+      <div>
+        <label for="" class="label">Monto pagado</label>
+        <input type="number" [value]="this.monto_pagado()" (keyup)="this.monto_pagado.set(monto.valueAsNumber)"
+          class="input text-white" #monto>
+      </div>
+      <div>
+        <label for="" class="label">Atentido por</label>
+        <input type="text" [value]="this.vendedor()" class="input text-white"
+          (keyup)="this.vendedor.set(vendedor.value)" placeholder="Nombre vendedor" #vendedor>
+      </div>
+    </div>
+
+    <div class="financiero">
+      <h2>Financial <span class="text-emerald-500">Recap</span></h2>
+
+      <p>Subtotal <span>{{ getSubTotalGeneral() | number:'1.2-2' }}</span></p>
+      <p>Itbis <span>{{ getItbis() | number:'1.2-2' }}</span></p>
+    </div>
+
+    <div class="total">
+      <p>Total</p>
+      <p class="monto">{{ getTotal() | number:'1.2-2' }}</p>
+    </div>
+
+    <div class="confirmar">
+      <button class="boton btn  bg-emerald-600 text-black" (click)="saveFactura()">Crear Factura</button>
+    </div>
+    @if (isError()) {
+    <p class="text-warning">{{isError()}}</p>
+    }
+    @if (isSuccess()) {
+    <p class="text-emerald-500">{{isSuccess()}}</p>
+    }
+
+  </section>
+</div>
+
+<dialog #productModal id="product_modal" class="modal">
+  <div class="modal-box modal-panel">
+    <h3 class="modal-title">Agregar producto</h3>
+    <p class="modal-copy">Selecciona un producto con stock para agregarlo a la tabla.</p>
+
+    <label class="form-control w-full">
+      <span class="label-text">Producto</span>
+      <select class="select select-bordered modal-select" [value]="selectedProductId()"
+        (change)="onProductSelected($any($event.target).value)">
+        <option value="">Selecciona un producto</option>
+        @for (product of availableProducts(); track product.id) {
+        <option [value]="product.id">
+          {{ product.nombre }} - ${{ product.precio_venta | number:'1.2-2' }}
+        </option>
+        }
+      </select>
+    </label>
+
+    <div class="modal-action">
+      <form method="dialog">
+        <button class="btn btn-ghost">Cancelar</button>
+      </form>
+      <button class="btn btn-primary" [disabled]="!selectedProductId()" (click)="addSelectedProduct(productModal)">
+        Agregar
+      </button>
+    </div>
+  </div>
+</dialog>

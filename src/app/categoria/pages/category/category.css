@@ -1,0 +1,66 @@
+.contenedor {
+  width: 90%;
+  height: auto;
+  margin-top: 2rem;
+  margin-left: 2rem;
+
+}
+
+.tabla {
+  max-height: 30rem;
+  max-width: 100%;
+  overflow-y: scroll;
+  overflow-x: scroll;
+}
+
+th,
+td {
+  border-left: 1px solid black;
+  border-bottom: 1px solid black;
+}
+
+th {
+  background: #131B2E;
+}
+
+td:last-child {
+  border-right: 1px solid black;
+}
+
+td {
+  color: gray;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background: #a5a3a32c;
+}
+
+.opciones a {
+  padding: 0 0.5rem;
+  opacity: 0.3;
+}
+
+.opciones a:hover {
+  opacity: 1;
+}
+
+.paginacion {
+  margin-top: 1rem;
+  width: 100%;
+  text-align: right;
+  padding: 0.5rem;
+  background-color: #131B2E;
+  border-radius: 0.5rem;
+}
+
+.btn-products {
+  font-size: 0.7rem;
+  height: 2rem;
+  margin-right: 1rem;
+}
+
+.btn-products:last-child {
+  margin-right: 0;
+}
