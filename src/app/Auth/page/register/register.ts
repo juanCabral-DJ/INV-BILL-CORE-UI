@@ -22,9 +22,6 @@ export class Register {
       password: password,
       isActive: true
     }
-
-    console.log(user)
-
     this.authservices.register(user).subscribe({
       next: (user => {
         this.router.navigate(["/"]);

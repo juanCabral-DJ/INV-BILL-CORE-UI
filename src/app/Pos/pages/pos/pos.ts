@@ -27,6 +27,7 @@ export class Pos {
   readonly cliente = signal("");
   readonly monto_pagado = signal(0);
   readonly vendedor = signal("");
+  vendedores = ["Hilary", "Elizabeth", "Lisbeth"]
 
   constructor() {
     this.loadProducts();
@@ -50,8 +51,6 @@ export class Pos {
       is_active: true,
       detalles
     };
-
-    console.log(factura);
     this.facturaservices.SaveFactura(factura).subscribe({
       next: (factura) => {
         this.isError.set('');
@@ -60,8 +59,6 @@ export class Pos {
         this.vendedor.set("");
         this.monto_pagado.set(0);
         this.tableItems.set([]);
-
-        console.log(factura);
         setTimeout(() => {
           this.isSuccess.set("");
           this.imprimirFactura(factura.id);
@@ -92,7 +89,10 @@ export class Pos {
         window.URL.revokeObjectURL(url);
       },
       error: (err) => {
-        console.error('Error al descargar el PDF', err);
+        this.isError.set(err?.error?.detail || err?.message || "No se pudo descargar la factura");
+        setTimeout(() => {
+          this.isError.set("");
+        }, 1800);
       }
     })
   }

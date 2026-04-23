@@ -6,6 +6,7 @@
   width: 90%;
   margin-left: 2rem;
   margin-top: 3rem;
+  background-color: none;
 
   @media (min-width: 768px) {
     flex-direction: row;
@@ -23,28 +24,47 @@
 .price .stat-value {
   color: white;
   opacity: 0.7;
-  font-size: 1.7rem;
+  font-size: 1.3rem;
+
+  @media (min-width: 768px) {
+    font-size: 1.7rem;
+  }
 }
 
 .stock .stat-value {
   color: red;
   opacity: 0.7;
-  font-size: 1.7rem;
+  font-size: 1.3rem;
+
+  @media (min-width: 768px) {
+    font-size: 1.7rem;
+  }
 }
 
 .activos .stat-value {
   color: rgb(12, 226, 12);
   opacity: 0.7;
-  font-size: 1.7rem;
+  font-size: 1.3rem;
+
+  @media (min-width: 768px) {
+    font-size: 1.7rem;
+  }
 }
 
 .price,
 .stock,
 .activos {
-  border-right: 1px solid black;
+  border-right: none;
   text-align: center;
+
+  @media (min-width: 768px) {
+    border-right: 1px solid black;
+  }
 }
 
 .stat:hover {
-  background: #a5a3a32c;
+  @media (min-width: 768px) {
+    background: #a5a3a32c;
+  }
+
 }

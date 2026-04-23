@@ -14,10 +14,10 @@
         </div>
 
         <input type="text" [value]="this.name()" class="input" placeholder="Nombre de la categoria"
-          (keyup)="this.name.set(name.value)" #name required />
+          (input)="this.name.set(name.value)" #name required />
         <label class="label">Descripcion</label>
         <textarea [value]="this.descripcion()" class="textarea" placeholder="Descripcion"
-          (keyup)="this.descripcion.set(desc.value)" #desc></textarea>
+          (input)="this.descripcion.set(desc.value)" #desc></textarea>
         <div class="botones">
           <button routerLink="/dashboard/category" class="btn btn-neutral max-w-30 mt-4">Cancelar</button>
           <button class="btn btn-primary max-w-30 mt-4" (click)="SaveCategory()">Guardar</button>

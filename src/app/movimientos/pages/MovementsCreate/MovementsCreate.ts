@@ -19,6 +19,8 @@ export class MovementsCreate {
   router = inject(Router);
   productos = signal("");
   info = signal<products[]>([]);
+  responsable = ["Hilary", "Lisbeth", "Elizabeth"];
+  referencias = ["CP-0001", "VT-0001"];
 
   constructor() {
     this.GetProducts(0);
@@ -31,7 +33,7 @@ export class MovementsCreate {
         this.isError.set("");
       }),
       error: (err => {
-        const message = err.error?.detail;
+        const message = err.error?.detail || "No se pudieron cargar los productos";
         this.isError.set(message);
       })
     });
@@ -45,23 +47,20 @@ export class MovementsCreate {
   usuario_responsable = signal("");
   referencia = signal("");
   products_id = signal("");
-  fecha_movimiento = signal(new Date);
 
   SaveMovements() {
     const mov: MovementsCreated = {
       producto_id: this.products_id(),
       cantidad: this.cantidad(),
-      fecha_movimiento: this.fecha_movimiento(),
       motivo: this.motivo(),
       usuario_responsable: this.usuario_responsable(),
       referencia: this.referencia(),
       tipo_movimiento: this.tipo_movimientos(),
-      isActive: true
+      is_active: true
     }
     return this.services.saveMovements(mov).subscribe({
       next: () => {
         this.isSuccess.set("el movimiento se ha registrado correctamente");
-
         setTimeout(() => {
           this.isSuccess.set("");
           this.router.navigate(["/dashboard/movimientos"])
@@ -69,6 +68,9 @@ export class MovementsCreate {
       },
       error: (err) => {
         this.isError.set(err.error?.detail || "Se produjo un error al registrar el movimiento");
+        setTimeout(() => {
+          this.isError.set("");
+        }, 1800);
       }
     })
   }

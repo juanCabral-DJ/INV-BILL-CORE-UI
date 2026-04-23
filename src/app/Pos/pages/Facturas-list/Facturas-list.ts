@@ -46,6 +46,9 @@ export class FacturasList {
         this.info.set(facturas);
         this.isError.set("");
 
+      },
+      error: (err) => {
+        this.isError.set(err.error?.detail || "No se pudieron cargar las facturas");
       }
     })
   }
@@ -63,7 +66,7 @@ export class FacturasList {
         window.URL.revokeObjectURL(url);
       },
       error: (err) => {
-        console.error('Error al descargar el PDF', err);
+        this.isError.set(err.error?.detail || "No se pudo descargar la factura");
       }
     })
   }
@@ -79,10 +82,11 @@ export class FacturasList {
 
         setTimeout(() => {
           this.isSuccess.set("")
+          this.GetFactura()
         }, 1800);
       },
       error: (err => {
-        this.isError.set(err.error?.detail)
+        this.isError.set(err.error?.detail || "No se pudo anular la factura")
 
         setTimeout(() => {
           this.isError.set("")

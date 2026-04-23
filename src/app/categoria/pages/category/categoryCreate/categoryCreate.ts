@@ -27,7 +27,6 @@ export class CategoryCreate {
 
     this.services.SaveCategory(categoria).subscribe({
       next: (categoria => {
-        console.log(categoria);
         this.name.update(value => "");
         this.descripcion.update(value => "");
         this.isSuccess.set("Se ha creado una categoria con exito");

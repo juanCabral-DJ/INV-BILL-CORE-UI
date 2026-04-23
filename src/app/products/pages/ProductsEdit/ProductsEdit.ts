@@ -59,7 +59,6 @@ export class ProductsEdit {
 
     this.services.Editproducts(editproducto, this.query).subscribe({
       next: ((producto) => {
-        console.log(producto);
         this.isSuccess.set("Producto actualizado con exito");
         setTimeout(() => {
           this.isSuccess.set("");

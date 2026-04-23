@@ -1,19 +1,55 @@
-<!doctype html>
-<html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <title>INVBILLCOREUI</title>
+  <title>INV-BILL-CORE</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+    crossorigin="anonymous" />
+
+  <style>
+    body {
+      margin: 0;
+      background: #0f172a;
+    }
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.3s ease;
+    }
+
+    #splash.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .splash-text {
+      color: #10b981;
+      font-family: sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+  </style>
 </head>
 
 <body>
+  <div id="splash">
+    <span class="splash-text">INV-BILL-CORE.</span>
+  </div>
   <app-root></app-root>
-</body>
 
-</html>
+  <script>
+    window.addEventListener('load', () => {
+      const splash = document.getElementById('splash');
+      splash.classList.add('hide');
+      setTimeout(() => splash.remove(), 300);
+    });
+  </script>
+</body>

@@ -25,7 +25,7 @@ export class StatMovements {
         this.isError.set("");
       },
       error: (err => {
-        this.isError.set(err.error?.detail);
+        this.isError.set(err.error?.detail || "No se pudieron cargar las estadisticas de movimientos");
       })
     })
   }

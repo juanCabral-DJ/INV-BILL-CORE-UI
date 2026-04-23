@@ -33,7 +33,6 @@ export interface MovementsCreated {
   motivo: string;
   usuario_responsable: string;
   referencia: string;
-  fecha_movimiento: Date;
-  isActive: boolean;
+  is_active: boolean;
 }
 

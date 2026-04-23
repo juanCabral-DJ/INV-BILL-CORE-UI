@@ -24,11 +24,15 @@
   }
 
   @media (min-width: 769px) {
-    width: 35rem;
+    width: 40rem;
     margin-left: 4rem;
     padding: 3rem 2rem;
     margin-top: 3rem;
     margin-bottom: 4rem;
+  }
+
+  @media (min-width: 1026px) {
+    height: 10rem;
   }
 
 }
@@ -37,6 +41,10 @@
   height: 5rem;
 
   @media (min-width: 768px) {
+    height: 8rem;
+  }
+
+  @media (min-width: 1026px) {
     height: 10rem;
   }
 
@@ -89,19 +97,19 @@ input {
 .reglas {
   width: 22rem;
   height: 18rem;
-  padding: 1rem 2rem;
+  padding: 1rem 1rem;
   margin: 2rem 1rem;
   border: 1px solid black;
 
   @media (min-width: 500px) {
     margin: 3rem 1.5rem;
     padding-right: 0;
-    padding-left: 1rem;
+    padding-left: 1;
     width: 23rem;
   }
 
   @media (min-width: 769px) {
-    width: 25rem;
+    width: 28rem;
     margin: 4rem 5rem;
   }
 }
@@ -126,12 +134,12 @@ input {
 }
 
 .list-reglas {
-  padding: 1rem;
+  padding: 0.5rem;
 }
 
 li {
   color: rgb(190, 182, 182);
-  padding: 0.5rem;
+  padding: 0.2rem;
   opacity: 0.7;
   font-size: 0.9rem;
 }

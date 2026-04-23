@@ -67,11 +67,21 @@ export class Productsservices {
   }
 
   CreateProducts(products: ProductsCreated) {
-    return this.http.post(`${environment.URL}/productos/`, products);
+    return this.http.post(`${environment.URL}/productos/`, products)
+      .pipe(
+        catchError(error => {
+          return throwError(() => new Error(`Error al crear producto`));
+        })
+      );
   }
 
   Editproducts(products: ProductsEdited, query: string) {
-    return this.http.put(`${environment.URL}/productos/${query}`, products);
+    return this.http.put(`${environment.URL}/productos/${query}`, products)
+      .pipe(
+        catchError(error => {
+          return throwError(() => new Error(`Error al crear producto`));
+        })
+      );
   }
 
   DeleteProduct(producto_id: string) {

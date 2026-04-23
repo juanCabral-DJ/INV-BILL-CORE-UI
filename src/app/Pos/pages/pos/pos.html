@@ -92,8 +92,12 @@
       </div>
       <div>
         <label for="" class="label">Atentido por</label>
-        <input type="text" [value]="this.vendedor()" class="input text-white"
-          (keyup)="this.vendedor.set(vendedor.value)" placeholder="Nombre vendedor" #vendedor>
+        <select #vendedor (change)="this.vendedor.set(vendedor.value)" name="" id="" class="select">
+          <option value="" class="option" disabled selected>Seleccione un vendedor</option>
+          @for (item of vendedores; track $index) {
+          <option [value]="item" class="option">{{item}}</option>
+          }
+        </select>
       </div>
     </div>
 

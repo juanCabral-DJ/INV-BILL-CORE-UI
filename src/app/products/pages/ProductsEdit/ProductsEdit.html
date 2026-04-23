@@ -8,20 +8,20 @@
       <fieldset class="fieldset">
         <label for="nombre" class="label">Nombre</label>
         <input class="input" type="text" name="nombre" [value]="this.nombre()" id="nombre" placeholder="Ej: Body's rojo"
-          (keyup)="this.nombre.set(nombre.value)" #nombre>
+          (input)="this.nombre.set(nombre.value)" #nombre>
         <label for="descripcion" class="label">Descripción</label>
         <textarea name="descripcion" id="descripcion" [value]="this.descripcion()" class="textarea"
-          (keyup)="this.descripcion.set(desc.value)" #desc></textarea>
+          (input)="this.descripcion.set(desc.value)" #desc></textarea>
         <div class="precios">
           <div class="venta">
             <label for="precio_venta" class="label">Precio de venta</label>
             <input type="number" [value]="this.precio_venta()" class="input" min="0" id="precio_venta"
-              (keyup)="this.precio_venta.set(venta.valueAsNumber)" #venta>
+              (input)="this.precio_venta.set(venta.valueAsNumber)" #venta>
           </div>
           <div class="compra">
             <label for="precio_compra" class="label">Precio de compra</label>
             <input type="number" [value]="this.precio_compra()" class="input" min="0" id="precio_compra"
-              (keyup)="this.precio_compra.set(compra.valueAsNumber)" #compra>
+              (input)="this.precio_compra.set(compra.valueAsNumber)" #compra>
           </div>
         </div>
 

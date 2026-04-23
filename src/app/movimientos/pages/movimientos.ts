@@ -40,12 +40,11 @@ export class Movimientos {
   GetMovements(offset: number) {
     this.services.GetMovements(offset).subscribe({
       next: (Movimientos) => {
-        console.log(Movimientos);
         this.info.set(Movimientos);
         this.isError.set("");
       },
       error: (err => {
-        this.isError.set(err.error?.detail);
+        this.isError.set(err.error?.detail || "No se pudieron cargar los movimientos");
       })
     })
   }

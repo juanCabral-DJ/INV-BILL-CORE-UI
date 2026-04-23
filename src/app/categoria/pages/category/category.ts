@@ -37,11 +37,10 @@ export class Category {
   GetCategory(offset: number) {
     this.services.GetCategory(offset).subscribe({
       next: (categorias: category[]) => {
-        console.log(categorias)
         this.info.set(categorias);
       },
       error: (err => {
-        const message = err.error?.detail;
+        const message = err.error?.detail || "No se pudieron cargar las categorias";
         this.isError.set(message);
       })
     })
@@ -59,7 +58,10 @@ export class Category {
         }, 1800);
       },
       error: (err => {
-        this.isError.set(err.error?.detail);
+        this.isError.set(err.error?.detail || "No se pudo eliminar la categoria");
+        setTimeout(() => {
+          this.isError.set("");
+        }, 1800);
       })
     })
   }

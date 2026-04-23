@@ -2,7 +2,7 @@ import { products } from './../../interface/products';
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from "@angular/router";
 import { CategoryService } from '../../../categoria/services/categoryservices';
-import { category } from '../../../categoria/interface/category';
+import { categorias } from '../../../categoria/interface/category';
 import { ProductsCreated } from '../../interface/products';
 import { Productsservices } from '../../services/productsservices';
 
@@ -16,7 +16,7 @@ export class ProductsCreate {
   private servicesCategory = inject(CategoryService);
   private servicesProducts = inject(Productsservices);
   private router = inject(Router);
-  categorias = signal<category[]>([]);
+  categorias = signal<categorias[]>([]);
   categoria = signal("");
   nombre = signal("");
   descripcion = signal("");
@@ -46,7 +46,10 @@ export class ProductsCreate {
         }, 1800);
       }),
       error: (err => {
-        this.isError.set(err.error.detail);
+        this.isError.set(err.error?.detail || "No se pudo crear el producto");
+        setTimeout(() => {
+          this.isError.set("");
+        }, 1800);
       })
     });
   }
@@ -55,9 +58,14 @@ export class ProductsCreate {
     return this.servicesCategory.GetCategory(0).subscribe({
       next: (categorias => {
         this.categorias.set(categorias);
+        this.isError.set("");
       }),
       error: (err => {
         this.categorias.set([]);
+        this.isError.set(err.error?.detail || "No se pudieron cargar las categorias");
+        setTimeout(() => {
+          this.isError.set("");
+        }, 1800);
       })
     })
   }

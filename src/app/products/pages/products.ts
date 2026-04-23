@@ -54,8 +54,11 @@ export class Products {
         this.isError.set("");
       }),
       error: (err => {
-        const message = err.error?.detail;
+        const message = err.error?.detail || "No se pudieron cargar los productos";
         this.isError.set(message);
+        setTimeout(() => {
+          this.isError.set("");
+        }, 1800);
       })
     });
   }
@@ -68,8 +71,11 @@ export class Products {
         this.isError.set("");
       }),
       error: (err => {
-        const message = err.error?.detail;
+        const message = err.error?.detail || "No se pudo cargar el conteo de productos con bajo stock";
         this.isError.set(message);
+        setTimeout(() => {
+          this.isError.set("");
+        }, 1800);
       })
     });
   }
@@ -81,8 +87,11 @@ export class Products {
         this.isError.set("");
       }),
       error: (err => {
-        const message = err.error?.detail;
+        const message = err.error?.detail || "No se pudo cargar el total del inventario";
         this.isError.set(message);
+        setTimeout(() => {
+          this.isError.set("");
+        }, 1800);
       })
     });
   }
@@ -94,18 +103,16 @@ export class Products {
         this.isError.set("");
       }),
       error: (err => {
-        const message = err.error?.detail;
+        const message = err.error?.detail || "No se pudo cargar el total de productos activos";
         this.isError.set(message);
+        setTimeout(() => {
+          this.isError.set("");
+        }, 1800);
       })
     });
   }
 
-  // GetProductbyId(query:string){
-
-  // }
-
   DeleteProducts(query: string) {
-    console.log(query)
     return this.services.DeleteProduct(query).subscribe({
       next: (() => {
         this.isError.set("");
@@ -117,7 +124,10 @@ export class Products {
         }, 1800);
       }),
       error: ((err) => {
-        this.isError.set(err.error?.detail);
+        this.isError.set(err.error?.detail || "No se pudo eliminar el producto");
+        setTimeout(() => {
+          this.isError.set("");
+        }, 1800);
       })
     })
   }

@@ -22,9 +22,18 @@ label {
   margin-top: 1rem;
 }
 
-input,
-textarea {
+textarea,
+input {
   width: auto;
+}
+
+.precios input {
+  margin-right: 1rem;
+  width: 9rem;
+
+  @media (min-width: 768px) {
+    width: auto;
+  }
 }
 
 .precios {
