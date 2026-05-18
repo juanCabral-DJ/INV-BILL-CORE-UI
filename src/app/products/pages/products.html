@@ -28,7 +28,8 @@
           <td>{{item.precio_venta}}</td>
           <td>{{item.precio_compra}}</td>
           <td>
-            <p [class.text-red-500]="item.stock_actual <= 5" [class.text-emerald-500]="item.stock_actual > 5">
+            <p class="opacity-70" [class.text-red-500]="item.stock_actual <= 5"
+              [class.text-emerald-500]="item.stock_actual > 5">
               {{item.stock_actual}}
             </p>
           </td>
@@ -60,6 +61,6 @@
   </div>
   <div class="paginacion">
     <button [disabled]="offset() === 0" (click)="ProductsPre()" class="btn btn-products">Prev</button>
-    <button (click)="ProductsNext()" class="btn btn-products">Next</button>
+    <button [disabled]="info().length === 0" (click)="ProductsNext()" class="btn btn-products">Next</button>
   </div>
 </div>
