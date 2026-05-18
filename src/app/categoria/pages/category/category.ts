@@ -2,24 +2,32 @@ import { Component, inject, signal } from '@angular/core';
 import { category } from '../../interface/category';
 import { CategoryService } from '../../services/categoryservices';
 import { HeaderCategory } from '../../components/header-category/header-category';
-import { RouterLink } from '@angular/router';
+import { CategoryCreate } from './categoryCreate/categoryCreate';
+import { Dialog } from '@angular/cdk/dialog';
 
 @Component({
   selector: 'app-list',
-  imports: [HeaderCategory, RouterLink],
+  imports: [HeaderCategory],
   templateUrl: './category.html',
   styleUrl: "./category.css"
 })
 export class Category {
 
-  constructor() {
+  constructor(public dialog: Dialog) {
     this.GetCategory(0)
   }
+
   services = inject(CategoryService);
   isError = signal("");
   isSuccess = signal("");
   offset = signal(0);
   info = signal<category[]>([]);
+
+  reload(event: boolean) {
+    if (event) {
+      this.GetCategory(0)
+    }
+  }
 
   CategoryPre() {
     if (this.offset() >= 15) {
@@ -43,6 +51,24 @@ export class Category {
         const message = err.error?.detail || "No se pudieron cargar las categorias";
         this.isError.set(message);
       })
+    })
+  }
+
+  Abrir(Category?: category) {
+    const dialogRef = this.dialog.open(CategoryCreate, {
+      disableClose: true,
+      hasBackdrop: true,
+      data: {
+        titulo: "Editar",
+        subtitulo: "Categoria",
+        categoria: Category
+      }
+    })
+
+    dialogRef.closed.subscribe(resp => {
+      if (resp) {
+        this.GetCategory(0);
+      }
     })
   }
 

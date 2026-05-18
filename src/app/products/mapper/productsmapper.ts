@@ -3,6 +3,7 @@ import { ProductsResponse, conteo } from '../interface/products';
 export class mapperproducts {
   static MaptoProduct(products: ProductsResponse) {
     return {
+      categoria_id: products.categoria_id,
       nombre: products.nombre,
       descripcion: products.descripcion,
       precio_venta: products.precio_venta,

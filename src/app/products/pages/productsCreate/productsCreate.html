@@ -1,13 +1,14 @@
-<div class="card-padre flex flex-col">
+<div class="card-padre modal-container flex flex-col">
   <div class="card-hija card shadow-lg shadow-gray-950">
     <span class="badge badge-xs badge-secondary">Producto</span>
     <div class="flex justify-between">
-      <h2 class="text-3xl font-bold text-white">Crear<span class="text-emerald-500">Producto</span></h2>
+      <h2 class="text-3xl font-bold text-white">{{data.titulo}}<span class="text-emerald-500">{{data.subtitulo}}</span>
+      </h2>
     </div>
-    <section class="fields">
+    <form class="form" [formGroup]="formProducts" (ngSubmit)="SaveProducts()">
       <fieldset class="fieldset">
         <label for="" class="label">Categoria</label>
-        <select #select (change)="this.categoria.set(select.value)" name="" id="select" class="select">
+        <select formControlName="categoria_id" name="" id="select" class="select">
           <option value="" disabled selected>selecciona la categoria</option>
           @for (item of categorias(); track $index) {
           <option [value]="item.id" #cate>{{item.nombre}} </option>
@@ -15,26 +16,23 @@
         </select>
         <label for="nombre" class="label">Nombre</label>
         <input class="input" type="text" name="nombre" id="nombre" placeholder="Ej: Body's rojo"
-          (input)="this.nombre.set(nombre.value)" #nombre>
+          formControlName="nombre">
         <label for="descripcion" class="label">Descripción</label>
-        <textarea name="descripcion" id="descripcion" class="textarea" (input)="this.descripcion.set(desc.value)"
-          #desc></textarea>
+        <textarea name="descripcion" id="descripcion" class="textarea" formControlName="descripcion"></textarea>
         <div class="precios">
           <div class="venta">
             <label for="precio_venta" class="label">Precio de venta</label>
-            <input type="number" class="input" min="0" id="precio_venta"
-              (input)="this.precio_venta.set(venta.valueAsNumber)" #venta>
+            <input type="number" class="input" min="0" id="precio_venta" formControlName="precio_venta">
           </div>
           <div class="compra">
             <label for="precio_compra" class="label">Precio de compra</label>
-            <input type="number" class="input" min="0" id="precio_compra"
-              (input)="this.precio_compra.set(compra.valueAsNumber)" #compra>
+            <input type="number" class="input" min="0" id="precio_compra" formControlName="precio_compra">
           </div>
         </div>
 
         <div class="botones">
-          <button routerLink="/dashboard/products" class="btn btn-neutral max-w-30 mt-4">Cancelar</button>
-          <button class="btn btn-primary max-w-30 mt-4" (click)="CreateProducts()">Guardar</button>
+          <button (click)="dialogRef.close()" class="btn btn-neutral max-w-30 mt-4">Cancelar</button>
+          <button class="btn btn-primary max-w-30 mt-4" type="submit">Guardar</button>
         </div>
         @if (isError()) {
         <div class="text-red-500">{{isError()}}</div>
@@ -44,6 +42,6 @@
         <div class="text-green-500">{{isSuccess()}}</div>
         }
       </fieldset>
-    </section>
+    </form>
   </div>
 </div>

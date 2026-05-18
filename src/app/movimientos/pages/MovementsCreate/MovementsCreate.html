@@ -1,16 +1,16 @@
-<div class="card-padre">
-  <div class=" cardp shadow-lg shadow-gray-950">
+<div class="card-padre modal-container rounded-sm shadow-lg shadow-gray-950">
+  <div class=" cardp ">
     <span class="badge badge-xs badge-secondary">Movimientos</span>|
     <div class="flex justify-between">
-      <h2 class="text-3xl font-bold text-white">Registrar un <span class="text-emerald-500">Movimiento</span></h2>
+      <h2 class="text-2xl font-bold text-white">Registrar un <span class="text-emerald-500">Movimiento</span></h2>
     </div>
-    <section class="fields">
+    <form class=" form fields" [formGroup]="formMov">
       <fieldset class="fieldset ">
         <div class="utility">
           <label class="label">Producto</label>
           <p class="required">required</p>
         </div>
-        <select #select (change)="this.products_id.set(select.value)" name="" id="" class="select ancho">
+        <select formControlName="producto_id" name="" id="" class="select ancho">
           <option value="" disabled selected class="option">Seleccione un producto</option>
           @for (item of info(); track $index) {
           <option [value]="item.id" class="option">{{item.nombre}}
@@ -20,7 +20,7 @@
         <div class="par">
           <div class="tipo">
             <label class="label">Tipo de movimiento</label>
-            <select #tipo (change)="this.tipo_movimientos.set(tipo.value)" name="" id="" class="ancho select">
+            <select formControlName="tipo_movimiento" name="" id="" class="ancho select">
               <option value="" disabled selected class="option">Seleccione el tipo</option>
               <option value="ENTRADA" class="option">Entrada
               </option>
@@ -30,12 +30,11 @@
           </div>
           <div class="cantidad">
             <label class="label">Cantidad</label>
-            <input type="number" [value]="this.cantidad()" class="input" (input)="this.cantidad.set(cant.valueAsNumber)"
-              #cant />
+            <input type="number" formControlName="cantidad" class="input" />
           </div>
           <div class="user">
             <label class="label">Usuario responsable</label>
-            <select #user (change)="this.usuario_responsable.set(user.value)" name="" id="" class="select ancho">
+            <select formControlName="usuario_responsable" name="" id="" class="select ancho">
               <option value="" disabled selected class="option">Seleccione un usuario</option>
               @for (item of responsable; track $index) {
               <option [value]="item" class="option">{{item}}
@@ -45,7 +44,7 @@
           </div>
           <div class="referencia">
             <label class="label">Referecia</label>
-            <select #refe (change)="this.referencia.set(refe.value)" name="" id="" class="select ancho">
+            <select formControlName="referencia" name="" id="" class="select ancho">
               <option value="" disabled selected class="option">Seleccione una referencia</option>
               @for (item of referencias; track $index) {
               <option [value]="item" class="option">{{item}}
@@ -55,10 +54,9 @@
           </div>
         </div>
         <label class="label">Motivo</label>
-        <textarea #motivoInput [value]="motivo()" (input)="motivo.set(motivoInput.value)" class="textarea"
-          placeholder="Motivo del movimiento" required></textarea>
+        <textarea formControlName="motivo" class="textarea" placeholder="Motivo del movimiento" required></textarea>
         <div class="botones">
-          <button [routerLink]="['/dashboard/movimientos']" class="btn btn-neutral max-w-30 mt-4">Cancelar</button>
+          <button (click)="dialogRef.close()" class="btn btn-neutral max-w-30 mt-4">Cancelar</button>
           <button class="btn btn-primary max-w-30 mt-4" (click)="SaveMovements()">Guardar</button>
         </div>
         @if (isError()) {
@@ -69,5 +67,5 @@
         <div class="text-green-500">{{isSuccess()}}</div>
         }
       </fieldset>
-    </section>
+    </form>
   </div>

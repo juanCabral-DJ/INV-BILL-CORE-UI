@@ -5,7 +5,8 @@
   <div class="text-green-500">{{isSuccess()}}</div>
   }
   <div class="tabla">
-    <table class="table table-md mt-2 w-full">
+    <table
+      class="table table-md mt-2 w-full odd:bg-[#0b132b8c] even:bg-[rgba(17,28,58,0.56)] transition-colors duration-200">
       <thead class="bg-gray-800 ">
         <tr>
           <th>numero_factura</th>
@@ -23,7 +24,7 @@
           <td>{{item.numero_factura}}</td>
           <td>{{item.cliente_nombre}}</td>
           <td>{{item.usuario_vendedor}}</td>
-          <td>{{item.fecha_emision}}</td>
+          <td>{{item.fecha_emision| date}}</td>
           <td>{{item.monto_total}}</td>
           <td>{{item.estado}}</td>
           <td>

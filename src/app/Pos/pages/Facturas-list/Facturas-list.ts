@@ -2,10 +2,11 @@ import { Component, inject, signal } from '@angular/core';
 import { HeaderFactura } from "../../components/header-factura/header-factura";
 import { deleteFactura, factura } from '../../interface/factura';
 import { ServiceFactura } from '../../services/services';
+import { DatePipe } from '@angular/common';
 
 @Component({
   selector: 'app-facturas-list',
-  imports: [HeaderFactura],
+  imports: [HeaderFactura, DatePipe],
   templateUrl: './Facturas-list.html',
   styleUrl: "./factura-list.css"
 })

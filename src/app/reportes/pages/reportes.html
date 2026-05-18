@@ -3,32 +3,48 @@
 
 <section class="contenedor">
   <div class="card bg-mov shadow-lg shadow-black">
-    <div class="icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+    <div class="flex justify-between ">
+      <div class="icon"><i class="fa-solid fa-arrow-right-arrow-left text-emerald-300"></i></div>
+      <div class="bg-gray-700 h-6 w-10 text-center  opacity-85">
+        <p class="text-white">xlsx</p>
+      </div>
+    </div>
+
 
     <div class="info">
-      <h2>Reporte movimientos (excel)</h2>
+      <h2>Reporte movimientos </h2>
       <p>Genera el reporte sobre las movimientos con tan solo un click</p>
-      <button (click)="GetMovimientos()" class="btn btn-active">Generar</button>
+      <button (click)="GetMovimientos()" class="btn btn-active bg-emerald-600">Generar</button>
     </div>
   </div>
 
   <div class="card bg-ven shadow-lg shadow-black">
-    <div class="icon"><i class="fa-solid fa-scale-balanced"></i></div>
+    <div class="flex justify-between ">
+      <div class="icon "><i class="fa-solid fa-arrow-right-arrow-left text-emerald-300"></i></div>
+      <div class="bg-gray-700 h-6 w-10 text-center  opacity-85">
+        <p class="text-white">xlsx</p>
+      </div>
+    </div>
 
     <div class="info">
-      <h2>Reporte Ventas (excel)</h2>
+      <h2>Reporte Ventas </h2>
       <p>Genera el reporte sobre las ventas con tan solo un click</p>
-      <button (click)="GetVentas()" class="btn btn-active">Generar</button>
+      <button (click)="GetVentas()" class="btn btn-active bg-emerald-600">Generar</button>
     </div>
   </div>
 
   <div class="card bg-inv shadow-lg shadow-black">
-    <div class="icon"><i class="fa-solid fa-boxes-packing"></i></div>
+    <div class="flex justify-between ">
+      <div class="icon"><i class="fa-solid fa-arrow-right-arrow-left text-emerald-300"></i></div>
+      <div class="bg-gray-700 h-6 w-10 text-center  opacity-85">
+        <p class="text-white">xlsx</p>
+      </div>
+    </div>
 
     <div class="info">
-      <h2>Reporte Inventario (excel)</h2>
+      <h2>Reporte Inventario </h2>
       <p>Genera el reporte sobre el inventario con tan solo un click</p>
-      <button (click)="GetInventario()" class="btn btn-active">Generar</button>
+      <button (click)="GetInventario()" class="btn btn-active bg-emerald-600">Generar</button>
     </div>
   </div>
 </section>

@@ -1,11 +1,12 @@
-<app-header-category />
+<app-header-category (actualizar)="reload($event)" />
 
 <div class="contenedor">
   @if (isSuccess()) {
   <div class="text-green-500">{{isSuccess()}}</div>
   }
   <div class="tabla">
-    <table class="table table-md mt-2 w-full">
+    <table
+      class="table table-md mt-2 w-full odd:bg-[#0b132b8c] even:bg-[rgba(17,28,58,0.56)] transition-colors duration-200">
       <thead class="bg-gray-800 ">
         <tr>
           <th>Nombre</th>
@@ -20,8 +21,7 @@
           <td>{{item.descripcion}}</td>
           <td>
             <div class="opciones">
-              <a class=" text-yellow-500" [routerLink]="['/dashboard/category/edit', item.id]"><i
-                  class="fa-solid fa-pencil"></i></a>
+              <a class=" text-yellow-500" (click)="Abrir(item)"><i class="fa-solid fa-pencil"></i></a>
               <a class="text-red-700" (click)="DeleteCategory(item.id)"><i class=" fa-solid fa-trash"></i></a>
 
             </div>
@@ -44,7 +44,7 @@
     </table>
   </div>
   <div class="paginacion">
-    <button (click)="CategoryPre()" class="btn btn-products">Prev</button>
-    <button (click)="CategoryNext()" class="btn btn-products">Next</button>
+    <button [disabled]="offset() === 0" (click)="CategoryPre()" class="btn btn-products">Prev</button>
+    <button [disabled]="info().length === 0" (click)="CategoryNext()" class="btn btn-products">Next</button>
   </div>
 </div>

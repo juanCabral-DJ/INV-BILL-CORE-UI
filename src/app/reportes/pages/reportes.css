@@ -7,14 +7,14 @@
 
   @media (min-width: 500px) {
     display: grid;
-    grid-template-columns: repeat(1);
-    margin: 1rem;
-    padding: 2rem 1rem;
-    gap: 2rem;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 2rem 1rem 0.5rem 0;
+    padding: 2rem 1rem 2rem 1rem;
+    gap: 2rem 0;
   }
 
   @media (min-width: 1026px) {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     margin: 2rem;
     padding: 4rem;
     gap: 3rem 1rem;
@@ -28,9 +28,11 @@
   transform: scale(1);
   transition: transform 0.4s ease-in-out;
 
+
   @media (min-width: 769px) {
-    height: 17rem;
-    width: 24rem;
+    margin-right: 1.5rem;
+    height: 22rem;
+    width: 18rem;
   }
 }
 
@@ -42,18 +44,22 @@
 }
 
 .icon {
+  margin-bottom: 1.5rem;
+  background-color: #10b98163;
+
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.5rem;
+  height: 4rem;
+  border-radius: 15%;
   color: white;
 }
 
 .bg-inv,
 .bg-mov,
 .bg-ven {
-  background-color: #08a73ba8;
+  background-color: #a09c9c11;
 }
 
 
@@ -73,5 +79,6 @@
 
 button {
   margin-top: 2rem;
+  font-size: 1.1em;
   width: 100%;
 }

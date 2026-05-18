@@ -21,3 +21,17 @@ app-root {
 app-footer {
   margin-top: auto;
 }
+
+.cdk-overlay-backdrop {
+  background-color: rgba(0, 0, 0, 0.4);
+  /* Color negro traslúcido */
+  backdrop-filter: blur(4px);
+  /* Opcional: difumina el fondo */
+}
+
+/* Contenedor del modal para que esté centrado */
+.cdk-global-overlay-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

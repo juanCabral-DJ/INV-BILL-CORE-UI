@@ -1,10 +1,27 @@
-.cards {
+.stats-products {
   display: flex;
-  justify-content: space-between;
-  width: auto;
-  margin-top: 2rem;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 90%;
+  margin-left: 2rem;
+  margin-top: 3rem;
+  background-color: none;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    margin-left: 2rem;
+    margin-top: 3rem;
+  }
 }
 
 .card-hija {
+  border: 0.1px solid black;
   text-align: center;
+}
+
+.card-hija:hover {
+  @media (min-width: 768px) {
+    background: #a5a3a32c;
+  }
 }

@@ -1,6 +1,7 @@
 .card-padre {
   align-items: center;
   justify-content: center;
+  background-color: #04091d;
 }
 
 .card-hija {

@@ -20,7 +20,7 @@
           <input type="password" class="input" placeholder="Password" #password />
           <div class="flex justify-between ">
 
-            <div><a routerLink=" " class="link link-hover mr-5">Register</a></div>
+            <div><a routerLink="/register" class="link link-hover mr-5">Register</a></div>
           </div>
           <button class="btn btn-neutral mt-4" (click)="loguear(iden.value, password.value)">Login</button>
           @if (isError()) {

@@ -1,11 +1,13 @@
-<app-header-movements />
+<app-header-movements (actualizar)="reload($event)" />
+<app-stat-movements />
 
 <div class="contenedor">
   @if (isSuccess()) {
   <div class="text-green-500">{{isSuccess()}}</div>
   }
   <div class="tabla">
-    <table class="table table-md mt-2 w-full">
+    <table
+      class="table table-md mt-2 w-full odd:bg-[#0b132b8c] even:bg-[rgba(17,28,58,0.56)] transition-colors duration-200">
       <thead class="bg-gray-800 ">
         <tr>
           <th>producto</th>
@@ -22,9 +24,10 @@
           <td>{{item.producto_nombre}}</td>
           <td>{{item.cantidad}}</td>
           <td>{{item.motivo}}</td>
-          <td>{{item.tipo_movimiento}}</td>
+          <td [class.text-emerald-500]="item.tipo_movimiento === 'ENTRADA'"
+            [class.text-red-500]="item.tipo_movimiento === 'SALIDA'" class="opacity-80">{{item.tipo_movimiento}}</td>
           <td>{{item.usuario_responsable}}</td>
-          <td>{{item.fecha_movimiento}}</td>
+          <td>{{item.fecha_movimiento | date}} </td>
         </tr>
         }
         @if (isError()) {
@@ -42,9 +45,9 @@
     </table>
   </div>
   <div class="paginacion">
-    <button (click)="MovementsPre()" class="btn btn-products">Prev</button>
-    <button (click)="MovementsNext()" class="btn btn-products">Next</button>
+    <button [disabled]="offset() === 0" (click)="MovementsPre()" class="btn btn-products">Prev</button>
+    <button [disabled]="info().length === 0" (click)="MovementsNext()" class="btn btn-products">Next</button>
   </div>
 
-  <app-stat-movements />
+
 </div>

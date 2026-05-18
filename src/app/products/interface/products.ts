@@ -1,5 +1,5 @@
 export interface ProductsCreated {
-  categoria_id: string;
+  categoria_id?: string;
   nombre: string;
   descripcion: string;
   precio_venta: number;
@@ -25,6 +25,7 @@ export interface ProductsResponse {
 }
 
 export interface products {
+  categoria_id?: string
   nombre: string;
   descripcion: string;
   precio_venta: number;

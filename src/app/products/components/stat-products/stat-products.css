@@ -1,6 +1,6 @@
 .stats-products {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   width: 90%;
@@ -54,11 +54,13 @@
 .price,
 .stock,
 .activos {
+  padding: 1.6rem 0;
   border-right: none;
   text-align: center;
 
   @media (min-width: 768px) {
     border-right: 1px solid black;
+    padding: 24px 16px;
   }
 }
 

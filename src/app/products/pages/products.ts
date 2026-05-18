@@ -3,12 +3,12 @@ import { conteo, products } from './../interface/products';
 import { Component, effect, inject, signal } from '@angular/core';
 import { HeaderProducts } from "../components/header-products/header-products";
 import { StatProducts } from "../components/stat-products/stat-products";
-import { rxResource } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from "@angular/router";
+import { Dialog } from '@angular/cdk/dialog';
+import { ProductsCreate } from './productsCreate/productsCreate';
 
 @Component({
   selector: 'app-products',
-  imports: [HeaderProducts, StatProducts, RouterLink],
+  imports: [HeaderProducts, StatProducts],
   templateUrl: './products.html',
   styleUrl: "./products.css"
 })
@@ -16,7 +16,7 @@ export class Products {
 
   services = inject(Productsservices);
 
-  constructor() {
+  constructor(public dialog: Dialog) {
     effect(() => {
       this.GetTotalActive();
       this.GetTotalInventario();
@@ -33,6 +33,34 @@ export class Products {
   isError = signal("");
   isSuccess = signal("");
   offset = signal(0);
+
+
+  reload(event: boolean) {
+    if (event) {
+      this.GetProducts(0)
+    }
+  }
+
+
+  Abrir(producto?: products) {
+    const dialogRef = this.dialog.open(ProductsCreate, {
+      disableClose: true,
+      hasBackdrop: true,
+      data: {
+        titulo: "Editar",
+        subtitulo: "Producto",
+        producto: producto
+      }
+    })
+
+    dialogRef.closed.subscribe(resp => {
+      if (resp) {
+        this.GetProducts(0);
+      }
+    })
+  }
+
+
 
   ProductsPre() {
     if (this.offset() >= 15) {

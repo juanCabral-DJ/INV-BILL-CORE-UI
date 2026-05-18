@@ -1,11 +1,14 @@
-<app-header-products />
+<app-header-products (actualizar)="reload($event)" />
+
+<app-stat-products [total_low]="total_low()" [total_inventario]="total_inventario()" [total_active]="total_active()" />
 
 <div class="contenedor">
   @if (isSuccess()) {
   <div class="text-green-500">{{isSuccess()}}</div>
   }
   <div class="tabla">
-    <table class="table table-md mt-2 w-full">
+    <table
+      class="table table-md mt-2 w-full  odd:bg-[#0b132b8c] even:bg-[rgba(17,28,58,0.56)] transition-colors duration-200">
       <thead class="bg-gray-800 ">
         <tr>
           <th>Nombre</th>
@@ -24,12 +27,17 @@
           <td>{{item.descripcion}}</td>
           <td>{{item.precio_venta}}</td>
           <td>{{item.precio_compra}}</td>
-          <td>{{item.stock_actual}}</td>
-          <td>{{item.is_active}}</td>
           <td>
-            <div class="opciones">
-              <a [routerLink]="['/dashboard/products/edit', item.id]" class=" text-yellow-500"><i
-                  class="fa-solid fa-pencil"></i></a>
+            <p [class.text-red-500]="item.stock_actual <= 5" [class.text-emerald-500]="item.stock_actual > 5">
+              {{item.stock_actual}}
+            </p>
+          </td>
+          @if(item.is_active){
+          <td>Activo</td>
+          }
+          <td>
+            <div class="opciones ">
+              <a (click)="Abrir(item)" class=" text-yellow-500"><i class="fa-solid fa-pencil"></i></a>
               <a (click)="DeleteProducts(item.id)" class="text-red-700"><i class="fa-solid fa-trash"></i></a>
             </div>
           </td>
@@ -51,9 +59,7 @@
     </table>
   </div>
   <div class="paginacion">
-    <button (click)="ProductsPre()" class="btn btn-products">Prev</button>
+    <button [disabled]="offset() === 0" (click)="ProductsPre()" class="btn btn-products">Prev</button>
     <button (click)="ProductsNext()" class="btn btn-products">Next</button>
   </div>
 </div>
-
-<app-stat-products [total_low]="total_low()" [total_inventario]="total_inventario()" [total_active]="total_active()" />

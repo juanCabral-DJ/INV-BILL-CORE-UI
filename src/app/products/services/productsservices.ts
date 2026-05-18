@@ -75,7 +75,7 @@ export class Productsservices {
       );
   }
 
-  Editproducts(products: ProductsEdited, query: string) {
+  Editproducts(products: ProductsCreated, query: string) {
     return this.http.put(`${environment.URL}/productos/${query}`, products)
       .pipe(
         catchError(error => {

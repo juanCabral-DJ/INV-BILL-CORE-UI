@@ -1,14 +1,14 @@
 import { Component, inject, signal } from '@angular/core';
 import { movementsServices } from '../../services/movementsServices';
-import { Router, RouterLink } from '@angular/router';
 import { MovementsCreated } from "../../interface/movements";
-import { timestamp } from 'rxjs';
 import { Productsservices } from '../../../products/services/productsservices';
 import { products } from '../../../products/interface/products';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { DialogRef } from '@angular/cdk/dialog';
 
 @Component({
   selector: 'app-movements-create',
-  imports: [RouterLink],
+  imports: [ReactiveFormsModule],
   templateUrl: './MovementsCreate.html',
   styleUrl: "./MovementsCreate.css"
 })
@@ -16,13 +16,15 @@ export class MovementsCreate {
 
   services = inject(movementsServices);
   productsservices = inject(Productsservices);
-  router = inject(Router);
+  fb = inject(FormBuilder);
   productos = signal("");
   info = signal<products[]>([]);
+  isSuccess = signal("");
+  isError = signal("");
   responsable = ["Hilary", "Lisbeth", "Elizabeth"];
   referencias = ["CP-0001", "VT-0001"];
 
-  constructor() {
+  constructor(public dialogRef: DialogRef) {
     this.GetProducts(0);
   }
 
@@ -39,31 +41,26 @@ export class MovementsCreate {
     });
   }
 
-  isSuccess = signal("");
-  isError = signal("");
-  tipo_movimientos = signal("");
-  cantidad = signal(0);
-  motivo = signal("");
-  usuario_responsable = signal("");
-  referencia = signal("");
-  products_id = signal("");
+  formMov = this.fb.group({
+    producto_id: ["", [Validators.required]],
+    tipo_movimiento: ["", [Validators.required]],
+    cantidad: [1, [Validators.min(1), Validators.required]],
+    motivo: ["", [Validators.required, Validators.maxLength(99)]],
+    usuario_responsable: ["", [Validators.required]],
+    referencia: ["", [Validators.required]],
+    is_active: [true]
+  })
+
 
   SaveMovements() {
-    const mov: MovementsCreated = {
-      producto_id: this.products_id(),
-      cantidad: this.cantidad(),
-      motivo: this.motivo(),
-      usuario_responsable: this.usuario_responsable(),
-      referencia: this.referencia(),
-      tipo_movimiento: this.tipo_movimientos(),
-      is_active: true
-    }
+    const mov = this.formMov.value as MovementsCreated;
+    console.log(mov);
     return this.services.saveMovements(mov).subscribe({
-      next: () => {
+      next: (mov) => {
         this.isSuccess.set("el movimiento se ha registrado correctamente");
         setTimeout(() => {
           this.isSuccess.set("");
-          this.router.navigate(["/dashboard/movimientos"])
+          this.dialogRef.close(mov);
         }, 1800)
       },
       error: (err) => {
