@@ -1,16 +1,16 @@
 <div class="stats-products stats md:bg-base-100 md:border-base-300 md:border ">
   <div class="stat price">
     <div class="stat-title">Valor del inventario</div>
-    <div class="stat-value">${{total_inventario().total}}</div>
+    <div class="stat-value font-bold opacity-80">${{total_inventario().total}}</div>
   </div>
 
   <div class="stat stock">
     <div class="stat-title">Alerta stock bajo</div>
-    <div class="stat-value">{{total_low().total}} items</div>
+    <div class="stat-value font-bold opacity-80">{{total_low().total}} items</div>
   </div>
 
   <div class="stat activos">
     <div class="stat-title">Productos activos</div>
-    <div class="stat-value">{{total_active().total}}</div>
+    <div class="stat-value font-bold opacity-80">{{total_active().total}}</div>
   </div>
 </div>

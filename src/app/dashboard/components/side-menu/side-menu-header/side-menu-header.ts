@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { AuthServices } from '../../../../Auth/services/authservices';
+import { UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-side-menu-header',
@@ -6,4 +8,5 @@ import { Component } from '@angular/core';
   templateUrl: './side-menu-header.html',
   styleUrl: "./side-menu-header.css"
 })
-export class SideMenuHeader { }
+export class SideMenuHeader {
+}

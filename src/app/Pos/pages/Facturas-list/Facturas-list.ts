@@ -11,7 +11,6 @@ import { DatePipe } from '@angular/common';
   styleUrl: "./factura-list.css"
 })
 export class FacturasList {
-
   services = inject(ServiceFactura);
   isError = signal("");
   isSuccess = signal("")

@@ -26,7 +26,7 @@ export class HomePage {
     }
     this.authservices.login(usuario).subscribe({
       next: (response => {
-        this.router.navigate(["./dashboard/category"]);
+        this.router.navigate(["./dashboard/inicio"]);
       }),
       error: ((err) => {
         const message = err.error?.detail || "Usuario o contraseña incorrecta";

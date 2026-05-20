@@ -1,3 +1,10 @@
+export interface UserResponse {
+  access_token: string;
+  autenticado: boolean;
+  mensaje: string;
+  usuario: Usuario;
+}
+
 export interface Usuario {
   username: string;
   correo: string;

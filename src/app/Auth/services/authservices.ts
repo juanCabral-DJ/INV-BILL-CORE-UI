@@ -1,12 +1,13 @@
 import { environment } from './../../../environments/environment';
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
-import { auth, register, Usuario } from '../interface/Auth';
-import { catchError, Observable, throwError } from 'rxjs';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { auth, register, UserResponse, Usuario } from '../interface/Auth';
+import { catchError, Observable, tap, throwError } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AuthServices {
   private http = inject(HttpClient);
+
 
   login(usuario: auth): Observable<Usuario> {
     return this.http.post<Usuario>(`${environment.URL}/auth/login`, usuario)

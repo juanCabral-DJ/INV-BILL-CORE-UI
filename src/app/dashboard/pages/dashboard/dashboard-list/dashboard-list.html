@@ -1,0 +1,27 @@
+<div class="p-5 pl-7">
+  <h2 class="text-2xl text-white font-bold">Recent Trasactions</h2>
+  <p class="text-sm text-gray-400 font-semibold">Real-time ledger of incoming and outgoing flows</p>
+</div>
+<table class="table overflow-y-scroll overflow-x-scroll  ">
+  <thead class="bg-gray-900">
+    <th>ID</th>
+    <th>CUSTOMER</th>
+    <th>AMOUNT</th>
+    <th>STATUS</th>
+    <th>DATE</th>
+  </thead>
+  <tbody>
+    @for (item of facturas(); track item.id) {
+    <tr>
+      <td>{{item.numero_factura}}</td>
+      <td>{{item.cliente_nombre}}</td>
+      <td>${{item.monto_total}}</td>
+      <td>
+        <p class="icon flex items-center justify-center text-emerald-500 w-17 h-5.5 rounded-full text-center text-xs">
+          • {{item.estado}}</p>
+      </td>
+      <td>{{item.fecha_emision | date}}</td>
+    </tr>
+    }
+  </tbody>
+</table>

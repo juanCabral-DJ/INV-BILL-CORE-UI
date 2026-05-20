@@ -9,11 +9,16 @@ import { MovementsCreate } from "../movimientos/pages/MovementsCreate/MovementsC
 import { Pos } from '../Pos/pages/pos/pos';
 import { FacturasList } from "../Pos/pages/Facturas-list/Facturas-list";
 import { Reportes } from "../reportes/pages/reportes";
+import { DashboadPage } from "./pages/dashboard/dashboad-page/dashboad-page";
 export const DashboardRoutes: Routes = [
   {
     path: "",
     component: Dashboard,
     children: [
+      {
+        path: "inicio",
+        component: DashboadPage
+      },
       {
         path: "category",
         component: Category
@@ -54,7 +59,7 @@ export const DashboardRoutes: Routes = [
   },
   {
     path: "**",
-    redirectTo: "category"
+    redirectTo: "DashboadPage"
   }
 ];
 

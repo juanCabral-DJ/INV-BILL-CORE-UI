@@ -11,6 +11,11 @@ import { RouterLink, RouterLinkActive } from "@angular/router";
 export class SideMenuOptions {
   menuOptions = [
     {
+      icon: "fa-solid fa-business-time",
+      label: "Dashboard",
+      route: "inicio"
+    },
+    {
       icon: "fa-solid fa-shop",
       label: "Category",
       route: "category"

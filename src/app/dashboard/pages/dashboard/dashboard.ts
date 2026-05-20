@@ -14,6 +14,5 @@ export class Dashboard {
   router = inject(Router);
 
   constructor() {
-    this.router.navigate(["/dashboard/category"]);
   }
 }
